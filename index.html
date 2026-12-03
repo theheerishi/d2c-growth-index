@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India D2C Growth Index · Better-for-You Food · Vol. 01</title>
+<meta name="description" content="Who's buying attention in Indian healthy food: live Meta ads from 22 better-for-you food and protein brands, tracked and decoded.">
+<meta property="og:title" content="India D2C Growth Index · Better-for-You Food">
+<meta property="og:description" content="22 Indian healthy-food brands, their live Meta ads, where the clicks go, and what each brand is saying. Snapshot 3 Dec 2026.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+:root{--bg:#f6f4ef;--panel:#ecE8df;--fg:#16140f;--muted:#6b665c;--rule:#d8d3c7;--tip:#fffdf8;--grid:#e2ddd2;
+--s0:#2f5bea;--s1:#e4572e;--s2:#169873;--s3:#d99a1e;--d0:#7b3fe4;--d1:#e83f8a;--d2:#16a3b8;--dother:#c9c3b6;
+--serif:'Instrument Serif',Georgia,serif;--sans:'Inter',system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0e0c;--panel:#1a1916;--fg:#f2efe8;--muted:#9a958a;--rule:#2c2a25;--tip:#1f1d19;--grid:#24221e;--dother:#3a3731;--s0:#5b82ff;--s1:#ff7a52;--s2:#2fc495;--s3:#f0b43c;--d0:#9b6bff;--d1:#ff5fa3;--d2:#35c4d8}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.gi{max-width:1180px;margin:0 auto;padding:24px clamp(16px,4vw,40px)}
+.gi-mast{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--fg);padding-bottom:10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.gi-mast b{font-weight:600}
+.gi-hero{padding:clamp(28px,6vw,72px) 0 clamp(20px,4vw,40px);display:grid;gap:24px}
+.gi-title{font-family:var(--serif);font-weight:400;font-size:clamp(44px,9vw,112px);line-height:.93;letter-spacing:-.02em;margin:0}
+.gi-title em{color:var(--muted)}
+.gi-lede{font-family:var(--serif);font-size:clamp(20px,2.4vw,28px);line-height:1.35;max-width:46ch;margin:0}
+.gi-lede b{font-weight:400;border-bottom:2px solid currentColor}
+.gi-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.gi-kpi{padding:24px 16px;border-right:1px solid var(--rule)}
+.gi-kpi:last-child{border-right:0}
+.gi-kpi-label{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;min-height:2.6em}
+.gi-kpi-val{font-family:var(--serif);font-size:clamp(38px,5vw,56px);line-height:1.05;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.gi-kpi-sub{font-size:12px;color:var(--muted)}
+.gi-filter{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+.gi-filter-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-right:4px}
+.gi-chip{font:inherit;font-size:13px;border:1px solid var(--rule);background:transparent;color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.gi-chip:hover{border-color:var(--fg)}
+.gi-chip.is-on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.gi-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.gi-sec{padding:clamp(40px,7vw,80px) 0 0}
+.gi-sec-head{display:grid;gap:6px;margin-bottom:24px}
+.gi-num{font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.gi-h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,48px);line-height:1.05;margin:0}
+.gi-dek{color:var(--muted);max-width:62ch;margin:0;line-height:1.55}
+.gi-box{position:relative}
+.gi-bars{display:grid;gap:6px}
+.gi-bar{display:grid;grid-template-columns:minmax(96px,170px) minmax(0,1fr) 54px;align-items:center;gap:12px;font-size:14px}
+.gi-bar-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gi-bar-track{height:22px;position:relative}
+.gi-bar-fill{position:absolute;inset:0 auto 0 0;border-radius:2px;width:0}
+.gi-bar-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.gi-bar:hover .gi-bar-name{text-decoration:underline}
+@media (prefers-reduced-motion:no-preference){.gi-bar-fill,.gi-seg{transition:width .8s cubic-bezier(.2,.7,.2,1)}}
+.gi-dark{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.gi-dark-tag{border:1px dashed var(--rule);border-radius:999px;padding:4px 10px}
+.gi-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-bottom:16px}
+.gi-legend span{display:inline-flex;align-items:center;gap:6px}
+.gi-stack{display:flex;height:22px;border-radius:2px;overflow:hidden;background:var(--grid)}
+.gi-seg{height:100%;width:0}
+.gi-tip{position:absolute;pointer-events:none;background:var(--tip);border:1px solid var(--rule);box-shadow:0 8px 24px rgba(0,0,0,.12);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5;max-width:260px;z-index:10}
+.gi-tip strong{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
+.gi-tip .m{color:var(--muted)}
+.gi-scatter svg{display:block;width:100%}
+.gi-scatter .tick text{fill:var(--muted);font-size:12px;font-family:var(--sans)}
+.gi-scatter .tick line{stroke:var(--grid)}
+.gi-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.gi-card{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:24px;display:flex;flex-direction:column;gap:10px;min-height:250px;transition:background .2s}
+.gi-card:hover{background:var(--panel)}
+.gi-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.gi-card-seg{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.gi-card-ads{font-family:var(--serif);font-size:32px;line-height:1;text-align:right}
+.gi-card-ads small{display:block;font-family:var(--sans);font-size:11px;color:var(--muted);margin-top:4px}
+.gi-card-name{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin:0}
+.gi-card-angle{font-weight:500;margin:0;font-size:14px}
+.gi-card-hook{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin:0;line-height:1.35;border-left:2px solid var(--rule);padding-left:10px}
+.gi-card-stats{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;color:var(--muted)}
+.gi-card-stats b{display:block;color:var(--fg);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.gi-card-note{font-size:12px;color:var(--muted);margin:0}
+.gi-card.is-dark{opacity:.6}
+.gi-tablewrap{overflow-x:auto;border-top:1px solid var(--fg)}
+.gi-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.gi-table th{text-align:left;font-weight:500;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:10px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.gi-table td{padding:10px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.gi-table .n{text-align:right}
+.gi-method{margin:clamp(40px,7vw,80px) 0 24px;border-top:1px solid var(--fg);padding-top:16px}
+.gi-method summary{cursor:pointer;font-weight:500}
+.gi-method li{color:var(--muted);line-height:1.6;max-width:72ch}
+.gi-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);padding:16px 0 40px;border-top:1px solid var(--rule)}
+.gi-foot a{color:var(--fg)}
+@media (max-width:560px){.gi-bar{grid-template-columns:minmax(80px,110px) minmax(0,1fr) 44px;gap:8px}.gi-kpi{border-right:0;border-bottom:1px solid var(--rule)}}
+</style>
+</head>
+<body>
+<div class="gi">
+  <div class="gi-mast"><span><b>India D2C Growth Index</b> · Vol. 01</span><span>Better-for-you food &amp; protein</span><span>Meta Ad Library snapshot · 3 Dec 2026</span></div>
+  <header class="gi-hero">
+    <h1 class="gi-title">Who's buying<br><em>attention</em> in Indian<br>healthy food.</h1>
+    <p class="gi-lede"><b id="activeCount">—</b> of <span id="trackedCount">—</span> tracked brands are running Meta ads in India right now. <span id="leaderBrand">—</span> has the most, with about <span id="leaderAds">—</span> live ads.</p>
+  </header>
+  <section class="gi-kpis" aria-label="Category totals">
+    <div class="gi-kpi"><div class="gi-kpi-label">Active Meta ads, all brands</div><div class="gi-kpi-val" id="k_total">—</div><div class="gi-kpi-sub">Approximate, as Meta reports it</div></div>
+    <div class="gi-kpi"><div class="gi-kpi-label">Of sampled ads are video</div><div class="gi-kpi-val" id="k_video">—</div><div class="gi-kpi-sub">Reels and in-feed video</div></div>
+    <div class="gi-kpi"><div class="gi-kpi-label">Run as creator collabs</div><div class="gi-kpi-val" id="k_creator">—</div><div class="gi-kpi-sub">Posted "with" a creator's handle</div></div>
+    <div class="gi-kpi"><div class="gi-kpi-label">Click through to quick commerce</div><div class="gi-kpi-val" id="k_qcomm">—</div><div class="gi-kpi-sub">Blinkit, Zepto, Swiggy Instamart</div></div>
+    <div class="gi-kpi"><div class="gi-kpi-label">Launched in the last 30 days</div><div class="gi-kpi-val" id="k_fresh">—</div><div class="gi-kpi-sub">Started on or after 3 Nov 2026</div></div>
+  </section>
+  <nav class="gi-filter" aria-label="Filter by segment">
+    <span class="gi-filter-label">Segment</span>
+    <button type="button" class="gi-chip is-on" data-seg="all" aria-pressed="true">All brands</button>
+    <button type="button" class="gi-chip" data-seg="Protein-first snacks" aria-pressed="false"><i class="gi-dot" style="background:var(--s0)"></i>Protein-first snacks</button>
+    <button type="button" class="gi-chip" data-seg="Guilt-free indulgence" aria-pressed="false"><i class="gi-dot" style="background:var(--s1)"></i>Guilt-free indulgence</button>
+    <button type="button" class="gi-chip" data-seg="Better-for-you snacking" aria-pressed="false"><i class="gi-dot" style="background:var(--s2)"></i>Better-for-you snacking</button>
+    <button type="button" class="gi-chip" data-seg="Protein spreads" aria-pressed="false"><i class="gi-dot" style="background:var(--s3)"></i>Protein spreads</button>
+  </nav>
+  <section class="gi-sec" id="leaderboard">
+    <div class="gi-sec-head"><span class="gi-num">01 — SHARE OF VOICE</span><h2 class="gi-h2">The loudest brands on Meta</h2><p class="gi-dek">Active ads in India per brand. Ad count isn't spend, but a big, fresh library means a brand is testing hard and feeding the algorithm.</p></div>
+    <div class="gi-box gi-bars" id="bars" role="list" aria-label="Active Meta ads by brand"></div>
+    <div class="gi-dark" id="dark"></div>
+  </section>
+  <section class="gi-sec" id="destination">
+    <div class="gi-sec-head"><span class="gi-num">02 — WHERE THE CLICK GOES</span><h2 class="gi-h2">Own site or quick commerce?</h2><p class="gi-dek">Where each brand's sampled ads send people. Some brands use Meta as a Blinkit and Zepto demand engine; others still drive every click to their own site.</p></div>
+    <div class="gi-legend"><span><i class="gi-dot" style="background:var(--d0)"></i>Own website</span><span><i class="gi-dot" style="background:var(--d1)"></i>Quick commerce</span><span><i class="gi-dot" style="background:var(--d2)"></i>Marketplace</span><span><i class="gi-dot" style="background:var(--dother)"></i>No link shown (video, profile)</span></div>
+    <div class="gi-box gi-bars" id="dest" role="list" aria-label="Ad destinations by brand"></div>
+  </section>
+  <section class="gi-sec" id="fingerprint">
+    <div class="gi-sec-head"><span class="gi-num">03 — CREATIVE FINGERPRINT</span><h2 class="gi-h2">Video-first, creator-led, or neither</h2><p class="gi-dek">Each circle is a brand: how much of its creative is video (across) and how much runs through creators (up). Circle size is the number of active ads.</p></div>
+    <div class="gi-box gi-scatter" id="scatter" style="min-height:340px"></div>
+  </section>
+  <section class="gi-sec" id="brands">
+    <div class="gi-sec-head"><span class="gi-num">04 — THE BRANDS</span><h2 class="gi-h2">What each brand is saying</h2><p class="gi-dek">The angle behind each brand's current ads, with a line from one of its top ads. Angles are my read of the sampled ads.</p></div>
+    <div class="gi-cards" id="cards"></div>
+  </section>
+  <section class="gi-sec" id="data">
+    <div class="gi-sec-head"><span class="gi-num">05 — THE DATA</span><h2 class="gi-h2">Every brand, every number</h2></div>
+    <div class="gi-tablewrap"><table class="gi-table"><thead><tr><th>Brand</th><th>Segment</th><th>Status</th><th class="n">Active ads</th><th class="n">Sampled</th><th class="n">Video</th><th class="n">Creator</th><th class="n">To q-comm</th><th class="n">Last 30 days</th><th>Oldest live ad</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  </section>
+  <details class="gi-method">
+    <summary>How this index is built</summary>
+    <ul>
+      <li>Active ad counts are what Meta's Ad Library shows for each brand's main page, filtered to India and active ads, on 3 Dec 2026. Meta rounds them ("~180").</li>
+      <li>For each brand I read the first page of its active ads, sorted by impressions (up to about 30), and coded each one: video or static, creator collab or not, the link it sends people to, and the date it started.</li>
+      <li>Shares are of those sampled ads, not of all active ads. Ad count and format are signals of effort, not of spend or return, which Meta doesn't publish for commercial ads.</li>
+      <li>"No active Meta ads" means the brand's page showed none that day; it may still advertise on Google, YouTube or inside quick-commerce apps. Google ads are not tracked yet.</li>
+    </ul>
+  </details>
+  <footer class="gi-foot"><span>India D2C Growth Index · Snapshot 3 Dec 2026 · Data: Meta Ad Library (India)</span><span>Built by <a href="https://rishipachore.netlify.app" target="_blank" rel="noopener">Rishi Pachore</a></span></footer>
+</div>
+<script>
+const DATA = [{"brand": "The Whole Truth", "segment": "Protein-first snacks", "status": "Active", "active_ads": 180, "sample_n": 23, "video": 16, "creator": 4, "dest_site": 8, "dest_qcomm": 0, "dest_marketplace": 0, "dest_other": 15, "fresh_30d": 1, "oldest_in_sample": "2026-06-24", "angle": "Radical label honesty", "hook": "Plant protein that's actually made of plants.", "note": "Also pushing a new kids range, \"The Next Gen\"."}, {"brand": "Yogabar", "segment": "Protein-first snacks", "status": "Active", "active_ads": 78, "sample_n": 30, "video": 9, "creator": 2, "dest_site": 4, "dest_qcomm": 20, "dest_marketplace": 0, "dest_other": 6, "fresh_30d": 6, "oldest_in_sample": "2026-01-30", "angle": "Grams of protein, sent straight to Blinkit", "hook": "Up to 31g protein. No added sugar.", "note": "Two in three sampled ads link to a quick-commerce app."}, {"brand": "SuperYou", "segment": "Protein-first snacks", "status": "Active", "active_ads": 180, "sample_n": 27, "video": 23, "creator": 19, "dest_site": 9, "dest_qcomm": 0, "dest_marketplace": 0, "dest_other": 18, "fresh_30d": 4, "oldest_in_sample": "2026-08-06", "angle": "Creator discount codes and gut-health science", "hook": "Fermented Yeast Protein: Gut Loving, 24g Clean Protein", "note": "The most creator-led brand in the set."}, {"brand": "Max Protein", "segment": "Protein-first snacks", "status": "No active Meta ads", "active_ads": 0, "sample_n": null, "video": null, "creator": null, "dest_site": null, "dest_qcomm": null, "dest_marketplace": null, "dest_other": null, "fresh_30d": null, "oldest_in_sample": null, "angle": "", "hook": "", "note": "The Max Protein Snacks page had no active ads on the snapshot date."}, {"brand": "Phab", "segment": "Protein-first snacks", "status": "Active", "active_ads": 59, "sample_n": 19, "video": 13, "creator": 1, "dest_site": 7, "dest_qcomm": 0, "dest_marketplace": 1, "dest_other": 11, "fresh_30d": 16, "oldest_in_sample": "2026-10-17", "angle": "Founder-led humour, low-calorie claims", "hook": "The most tempting protein bar yet. 10g protein. Less than 160 calories.", "note": "Most of the sample launched in the last two weeks."}, {"brand": "Chase Protein", "segment": "Protein-first snacks", "status": "Active", "active_ads": 87, "sample_n": 30, "video": 13, "creator": 13, "dest_site": 18, "dest_qcomm": 0, "dest_marketplace": 0, "dest_other": 12, "fresh_30d": 17, "oldest_in_sample": "2026-07-31", "angle": "Macros-first, creator UGC", "hook": "Macros you won't believe", "note": "Founded in 2025, already outruns older brands on ad count."}, {"brand": "FitFeast", "segment": "Protein-first snacks", "status": "Active", "active_ads": 210, "sample_n": 29, "video": 27, "creator": 10, "dest_site": 25, "dest_qcomm": 0, "dest_marketplace": 0, "dest_other": 4, "fresh_30d": 1, "oldest_in_sample": "2025-06-09", "angle": "Price-led combos with Shark Tank proof", "hook": "Get Protein in ₹60", "note": "Largest library in the set; some ads have run for over a year."}, {"brand": "Troo Good", "segment": "Protein-first snacks", "status": "Active", "active_ads": 4, "sample_n": 4, "video": 2, "creator": 0, "dest_site": 3, "dest_qcomm": 0, "dest_marketplace": 0, "dest_other": 1, "fresh_30d": 4, "oldest_in_sample": "2026-11-19", "angle": "A patriotic millet comeback story", "hook": "We thought it would fail. India proved us wrong.", "note": "A fresh burst of ads for Coconut Millet Bites."}, {"brand": "Gladful", "segment": "Protein-first snacks", "status": "Active", "active_ads": 63, "sample_n": 29, "video": 23, "creator": 14, "dest_site": 24, "dest_qcomm": 0, "dest_marketplace": 0, "dest_other": 5, "fresh_30d": 29, "oldest_in_sample": "2026-11-18", "angle": "Kids' swaps that moms approve", "hook": "The ketchup kids love, with ingredients moms can feel good about", "note": "Every sampled ad started on or after 18 Nov."}, {"brand": "Go Zero", "segment": "Guilt-free indulgence", "status": "No active Meta ads", "active_ads": 0, "sample_n": null, "video": null, "creator": null, "dest_site": null, "dest_qcomm": null, "dest_marketplace": null, "dest_other": null, "fresh_30d": null, "oldest_in_sample": null, "angle": "", "hook": "", "note": "No active ads on its Meta page on the snapshot date."}, {"brand": "NOTO", "segment": "Guilt-free indulgence", "status": "Active", "active_ads": 18, "sample_n": 5, "video": 5, "creator": 0, "dest_site": 0, "dest_qcomm": 1, "dest_marketplace": 0, "dest_other": 4, "fresh_30d": 5, "oldest_in_sample": "2026-11-26", "angle": "Blind taste tests", "hook": "Nobody believed it was zero sugar.", "note": ""}, {"brand": "Get-A-Way", "segment": "Guilt-free indulgence", "status": "No advertiser page found", "active_ads": null, "sample_n": null, "video": null, "creator": null, "dest_site": null, "dest_qcomm": null, "dest_marketplace": null, "dest_other": null, "fresh_30d": null, "oldest_in_sample": null, "angle": "", "hook": "", "note": "No Meta advertiser page matched the brand name."}, {"brand": "Farmley", "segment": "Better-for-you snacking", "status": "Active", "active_ads": 6, "sample_n": 6, "video": 2, "creator": 0, "dest_site": 3, "dest_qcomm": 3, "dest_marketplace": 0, "dest_other": 0, "fresh_30d": 4, "oldest_in_sample": "2026-09-25", "angle": "Makhana and date bites as snack swaps", "hook": "Snack time, sorted! Enjoy the crunch of Farmley Roasted Makhana", "note": ""}, {"brand": "Happilo", "segment": "Better-for-you snacking", "status": "No active Meta ads", "active_ads": 0, "sample_n": null, "video": null, "creator": null, "dest_site": null, "dest_qcomm": null, "dest_marketplace": null, "dest_other": null, "fresh_30d": null, "oldest_in_sample": null, "angle": "", "hook": "", "note": "No active ads on its Meta page on the snapshot date."}, {"brand": "Open Secret", "segment": "Better-for-you snacking", "status": "Active", "active_ads": 4, "sample_n": 4, "video": 4, "creator": 0, "dest_site": 4, "dest_qcomm": 0, "dest_marketplace": 0, "dest_other": 0, "fresh_30d": 4, "oldest_in_sample": "2026-11-23", "angle": "Craving moments and stock-up packs", "hook": "11 AM cravings, 4 PM hunger, midnight munchies", "note": ""}, {"brand": "Snackible", "segment": "Better-for-you snacking", "status": "Active", "active_ads": 120, "sample_n": 26, "video": 14, "creator": 0, "dest_site": 13, "dest_qcomm": 0, "dest_marketplace": 0, "dest_other": 13, "fresh_30d": 6, "oldest_in_sample": "2024-02-05", "angle": "No-maida indulgence", "hook": "Our pizza sticks say 'no' to maida", "note": "One active ad recruits distributors."}, {"brand": "True Elements", "segment": "Better-for-you snacking", "status": "Active", "active_ads": 8, "sample_n": 8, "video": 4, "creator": 0, "dest_site": 0, "dest_qcomm": 8, "dest_marketplace": 0, "dest_other": 0, "fresh_30d": 8, "oldest_in_sample": "2026-11-27", "angle": "28g protein muesli, in Hinglish", "hook": "Isme hai 28g Protein", "note": "Every sampled ad links to Blinkit or Swiggy Instamart."}, {"brand": "Slurrp Farm", "segment": "Better-for-you snacking", "status": "Active", "active_ads": 140, "sample_n": 9, "video": 8, "creator": 0, "dest_site": 3, "dest_qcomm": 0, "dest_marketplace": 0, "dest_other": 6, "fresh_30d": 1, "oldest_in_sample": "2024-11-03", "angle": "Made by two mothers, for the kids' tiffin", "hook": "Empty tiffin guaranteed", "note": ""}, {"brand": "Beyond Snack", "segment": "Better-for-you snacking", "status": "Active", "active_ads": 30, "sample_n": 12, "video": 8, "creator": 0, "dest_site": 1, "dest_qcomm": 4, "dest_marketplace": 0, "dest_other": 7, "fresh_30d": 11, "oldest_in_sample": "2026-11-02", "angle": "Kerala craft and city-by-city launches", "hook": "Mumbai, your favourite crunch just got an arrival!", "note": ""}, {"brand": "Pintola", "segment": "Protein spreads", "status": "Active", "active_ads": 37, "sample_n": 28, "video": 18, "creator": 12, "dest_site": 2, "dest_qcomm": 21, "dest_marketplace": 0, "dest_other": 5, "fresh_30d": 6, "oldest_in_sample": "2026-05-15", "angle": "Creators plus quick commerce", "hook": "Fuel your morning", "note": "Three in four sampled ads link to a quick-commerce app."}, {"brand": "MyFitness", "segment": "Protein spreads", "status": "No advertiser page found", "active_ads": null, "sample_n": null, "video": null, "creator": null, "dest_site": null, "dest_qcomm": null, "dest_marketplace": null, "dest_other": null, "fresh_30d": null, "oldest_in_sample": null, "angle": "", "hook": "", "note": "No Meta advertiser page matched the brand name."}, {"brand": "Alpino", "segment": "Protein spreads", "status": "Active", "active_ads": 110, "sample_n": 30, "video": 18, "creator": 10, "dest_site": 0, "dest_qcomm": 2, "dest_marketplace": 0, "dest_other": 28, "fresh_30d": 6, "oldest_in_sample": "2026-02-24", "angle": "Hinglish protein oats: \"Halke Mein Le\"", "hook": "Hata protein ka boj aur Halke Mein Le", "note": "Main page Alpino Health Foods; a smaller Alpino page runs about 15 more."}];
+const SEGS=['Protein-first snacks','Guilt-free indulgence','Better-for-you snacking','Protein spreads'];
+const segColor=s=>`var(--s${Math.max(0,SEGS.indexOf(s))})`;
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+let seg='all';
+const filt=rows=>seg==='all'?rows:rows.filter(r=>r.segment===seg);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+function tipFor(box){let t=box.querySelector(':scope > .gi-tip');if(!t){t=el('div','gi-tip');t.hidden=true;box.appendChild(t)}return t}
+function showTip(box,t,ev,title,lines){t.replaceChildren(el('strong',null,title),...lines.map(l=>el('div','m',l)));t.hidden=false;const b=box.getBoundingClientRect();let x=ev.clientX-b.left+14,y=ev.clientY-b.top+14;if(x+t.offsetWidth>b.width)x=Math.max(0,ev.clientX-b.left-t.offsetWidth-14);t.style.left=x+'px';t.style.top=y+'px'}
+
+// headline numbers
+(function(){const live=DATA.filter(r=>r.active_ads>0);const sum=k=>live.reduce((a,r)=>a+(r[k]||0),0);const n=sum('sample_n');const lead=live.slice().sort((a,b)=>b.active_ads-a.active_ads)[0];
+const set=(id,v)=>document.getElementById(id).textContent=v;
+set('activeCount',live.length);set('trackedCount',DATA.length);set('leaderBrand',lead.brand);set('leaderAds',lead.active_ads);
+set('k_total','~'+d3.format(',')(sum('active_ads')));set('k_video',pct(sum('video'),n)+'%');set('k_creator',pct(sum('creator'),n)+'%');set('k_qcomm',pct(sum('dest_qcomm'),n)+'%');set('k_fresh',pct(sum('fresh_30d'),n)+'%')})();
+
+function drawBars(){const box=document.getElementById('bars');const tip=tipFor(box);box.querySelectorAll(':scope > :not(.gi-tip)').forEach(n=>n.remove());
+const max=d3.max(DATA,r=>r.active_ads||0);const rows=filt(DATA).filter(r=>r.active_ads>0).sort((a,b)=>b.active_ads-a.active_ads);const fills=[];
+rows.forEach(r=>{const row=el('div','gi-bar');row.setAttribute('role','listitem');const tr=el('div','gi-bar-track');const f=el('div','gi-bar-fill');f.style.background=segColor(r.segment);tr.appendChild(f);
+row.append(el('span','gi-bar-name',r.brand),tr,el('span','gi-bar-val','~'+r.active_ads));
+row.addEventListener('mousemove',ev=>showTip(box,tip,ev,r.brand,[r.segment,'~'+r.active_ads+' active ads',pct(r.video,r.sample_n)+'% video · '+pct(r.creator,r.sample_n)+'% creator collabs',r.fresh_30d+' of '+r.sample_n+' sampled ads launched in the last 30 days']));
+row.addEventListener('mouseleave',()=>tip.hidden=true);fills.push([f,100*r.active_ads/max]);box.insertBefore(row,tip)});
+if(!rows.length)box.insertBefore(el('p','gi-dek','No brand in this segment has active Meta ads.'),tip);
+requestAnimationFrame(()=>requestAnimationFrame(()=>fills.forEach(([f,w])=>f.style.width=w+'%')));
+const dark=document.getElementById('dark');dark.replaceChildren();const off=filt(DATA).filter(r=>!(r.active_ads>0));if(off.length){dark.appendChild(el('span',null,'Dark on Meta:'));off.forEach(r=>dark.appendChild(el('span','gi-dark-tag',r.brand+' · '+r.status.toLowerCase())))}}
+
+function drawDest(){const box=document.getElementById('dest');const tip=tipFor(box);box.querySelectorAll(':scope > :not(.gi-tip)').forEach(n=>n.remove());
+const parts=[['dest_site','--d0','Own website'],['dest_qcomm','--d1','Quick commerce'],['dest_marketplace','--d2','Marketplace'],['dest_other','--dother','No link shown']];
+const rows=filt(DATA).filter(r=>r.sample_n>0).sort((a,b)=>(b.dest_qcomm/b.sample_n)-(a.dest_qcomm/a.sample_n)||(b.dest_site/b.sample_n)-(a.dest_site/a.sample_n));const segs=[];
+rows.forEach(r=>{const row=el('div','gi-bar');row.setAttribute('role','listitem');const st=el('div','gi-stack');parts.forEach(([k,c])=>{const s=el('div','gi-seg');s.style.background=`var(${c})`;st.appendChild(s);segs.push([s,100*(r[k]||0)/r.sample_n])});
+row.append(el('span','gi-bar-name',r.brand),st,el('span','gi-bar-val',pct(r.dest_qcomm,r.sample_n)+'%'));
+row.addEventListener('mousemove',ev=>showTip(box,tip,ev,r.brand,parts.map(([k,,lab])=>lab+': '+(r[k]||0)+' of '+r.sample_n+' ('+pct(r[k]||0,r.sample_n)+'%)')));
+row.addEventListener('mouseleave',()=>tip.hidden=true);box.insertBefore(row,tip)});
+if(!rows.length)box.insertBefore(el('p','gi-dek','No brand in this segment has ads to sample.'),tip);
+requestAnimationFrame(()=>requestAnimationFrame(()=>segs.forEach(([s,w])=>s.style.width=w+'%')))}
+
+function drawScatter(){const box=document.getElementById('scatter');const tip=tipFor(box);box.querySelectorAll(':scope > svg, :scope > p').forEach(n=>n.remove());
+const all=DATA.filter(r=>r.sample_n>=4);const rows=filt(all);const W=Math.max(280,box.clientWidth),H=W<520?320:400;const m={t:16,r:24,b:44,l:44};
+const x=d3.scaleLinear().domain([0,100]).range([m.l,W-m.r]);const y=d3.scaleLinear().domain([-8,100]).range([H-m.b,m.t]);const rs=d3.scaleSqrt().domain([0,d3.max(all,q=>q.active_ads)]).range([4,W<520?22:34]);
+const svg=d3.create('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).attr('role','img').attr('aria-label','Brands by share of video ads and creator collaborations, sized by active ads');
+svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).ticks(W<520?4:5).tickFormat(v=>v+'%').tickSize(-(H-m.t-m.b)));
+svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(v=>v+'%').tickSize(-(W-m.l-m.r)));svg.selectAll('.domain').remove();
+svg.append('text').attr('x',W-m.r).attr('y',H-8).attr('text-anchor','end').style('fill','var(--muted)').style('font-size','12px').text('Video share →');
+svg.append('text').attr('x',m.l+4).attr('y',m.t+12).style('fill','var(--muted)').style('font-size','12px').text('↑ Creator collab share');
+const pts=rows.map(q=>({q,cx:x(pct(q.video,q.sample_n)),cy:y(pct(q.creator,q.sample_n)),rr:rs(q.active_ads)})).sort((a,b)=>b.rr-a.rr);
+const placed=[];pts.forEach(p=>{const w=p.q.brand.length*7.2;const flip=p.cx+p.rr+6+w>W-m.r;const lx=flip?p.cx-p.rr-6-w:p.cx+p.rr+6;let ly=p.cy+4,t=0;
+const hit=yy=>placed.some(b=>lx<b.x2+6&&lx+w+6>b.x1&&Math.abs(yy-b.y)<14)||pts.some(o=>o!==p&&lx<o.cx+o.rr&&lx+w>o.cx-o.rr&&Math.abs(yy-4-o.cy)<o.rr+5);
+while(t<12&&hit(ly)){ly-=14;t++}if(hit(ly))ly=p.cy+4;placed.push({x1:lx,x2:lx+w,y:ly});p.lx=lx;p.ly=ly});
+const g=svg.append('g');g.selectAll('circle').data(pts).join('circle').attr('cx',p=>p.cx).attr('cy',p=>p.cy).attr('r',p=>p.rr).style('fill',p=>segColor(p.q.segment)).style('fill-opacity',.5).style('stroke',p=>segColor(p.q.segment)).style('stroke-width',1.5)
+.on('mousemove',(ev,p)=>showTip(box,tip,ev,p.q.brand,[p.q.segment,pct(p.q.video,p.q.sample_n)+'% video',pct(p.q.creator,p.q.sample_n)+'% creator collabs','~'+p.q.active_ads+' active ads'])).on('mouseleave',()=>tip.hidden=true);
+g.selectAll('text').data(pts).join('text').attr('x',p=>p.lx).attr('y',p=>p.ly).style('fill','var(--fg)').style('font-size','12px').style('pointer-events','none').text(p=>p.q.brand);
+box.insertBefore(svg.node(),tip)}
+
+function drawCards(){const box=document.getElementById('cards');box.replaceChildren();
+filt(DATA).slice().sort((a,b)=>(b.active_ads||-1)-(a.active_ads||-1)).forEach(r=>{const live=r.active_ads>0;const c=el('article','gi-card'+(live?'':' is-dark'));const top=el('div','gi-card-top');
+const sg=el('span','gi-card-seg');const dot=el('i','gi-dot');dot.style.background=segColor(r.segment);sg.append(dot,document.createTextNode(r.segment));
+const ads=el('div','gi-card-ads',live?'~'+r.active_ads:'0');ads.appendChild(el('small',null,'active ads'));top.append(sg,ads);c.append(top,el('h3','gi-card-name',r.brand));
+if(live){c.appendChild(el('p','gi-card-angle',r.angle));if(r.hook)c.appendChild(el('p','gi-card-hook','“'+r.hook+'”'));const st=el('div','gi-card-stats');
+[['Video',pct(r.video,r.sample_n)],['Creators',pct(r.creator,r.sample_n)],['Q-comm',pct(r.dest_qcomm,r.sample_n)]].forEach(([l,v])=>{const s=el('div');s.append(el('b',null,v+'%'),document.createTextNode(l));st.appendChild(s)});c.appendChild(st)}
+else c.appendChild(el('p','gi-card-angle',r.status));if(r.note)c.appendChild(el('p','gi-card-note',r.note));box.appendChild(c)})}
+
+function drawTable(){const tb=document.getElementById('tbody');tb.replaceChildren();const fmt=s=>s?d3.utcFormat('%-d %b %Y')(new Date(s+'T00:00:00Z')):'—';
+filt(DATA).slice().sort((a,b)=>(b.active_ads||-1)-(a.active_ads||-1)).forEach(r=>{const tr=el('tr');[[r.brand],[r.segment],[r.status],[r.active_ads??'—',1],[r.sample_n??'—',1],[r.video??'—',1],[r.creator??'—',1],[r.dest_qcomm??'—',1],[r.fresh_30d??'—',1],[fmt(r.oldest_in_sample)]].forEach(([v,n])=>tr.appendChild(el('td',n?'n':null,v)));tb.appendChild(tr)})}
+
+function drawAll(){drawBars();drawDest();drawScatter();drawCards();drawTable()}
+document.querySelectorAll('.gi-chip').forEach(b=>b.addEventListener('click',()=>{seg=b.dataset.seg;document.querySelectorAll('.gi-chip').forEach(o=>{const on=o===b;o.classList.toggle('is-on',on);o.setAttribute('aria-pressed',on)});drawAll()}));
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawScatter,150)});
+drawAll();
+</script>
+</body>
+</html>
